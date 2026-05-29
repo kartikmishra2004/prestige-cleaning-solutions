@@ -1,10 +1,13 @@
 import Image from "next/image";
+import Link from "next/link";
 import AnimatedTitle from "./animated-title";
 import CleaningVideo from "./cleaning-video";
 import CountUp from "./count-up";
 import DatePicker from "./date-picker";
 import HeroParallaxImage from "./hero-parallax-image";
 import ServiceSelect from "./service-select";
+import SiteFooter from "./site-footer";
+import SiteNavbar from "./site-navbar";
 import TestimonialsSection from "./testimonials-section";
 
 const lime = "bg-[#d1e231]";
@@ -34,13 +37,6 @@ const plans = [
   { name: "Residential", price: "$49", icon: "home" },
   { name: "Apartment", price: "$69", icon: "building" },
   { name: "Commercial", price: "$79", icon: "building" },
-];
-
-const socialLinks = [
-  { label: "Facebook", short: "fb" },
-  { label: "Instagram", short: "ig" },
-  { label: "TikTok", short: "tk" },
-  { label: "WhatsApp", short: "wa" },
 ];
 
 function ArrowIcon({ className = "" }: { className?: string }) {
@@ -145,36 +141,7 @@ function SectionTitle({
 export default function Home() {
   return (
     <main className="bg-white text-[#111111]">
-      <header className="sticky top-0 z-50 border-b border-black/5 bg-white/85 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-[1140px] items-center justify-between px-4 py-3 sm:px-6 sm:py-5">
-          <a className="text-base font-black uppercase tracking-normal sm:text-xl" href="#">
-            {"<PC/>"}
-          </a>
-          <nav className="hidden items-center gap-10 text-[11px] font-bold uppercase text-gray-400 md:flex">
-            <a className="text-[#111111]" href="#">
-              Home
-            </a>
-            <a className="transition-colors hover:text-[#111111]" href="#work">
-              Services
-            </a>
-          </nav>
-          <div className="flex items-center gap-2 sm:gap-4">
-            <a
-              aria-label="Open contact"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 transition hover:bg-gray-50 sm:h-10 sm:w-10"
-              href="#contact"
-            >
-              <ArrowIcon className="h-4 w-4 -rotate-45" />
-            </a>
-            <a
-              className={`${lime} rounded-full px-5 py-2 text-[10px] font-extrabold uppercase transition hover:brightness-105 sm:px-7 sm:py-2.5 sm:text-[11px]`}
-              href="#contact"
-            >
-              Contact Us
-            </a>
-          </div>
-        </div>
-      </header>
+      <SiteNavbar />
 
       <section className="relative mx-auto min-h-[430px] max-w-[1140px] overflow-visible px-4 pb-8 pt-7 sm:min-h-[610px] sm:px-6 sm:pb-14 sm:pt-10 md:min-h-[560px] lg:min-h-[610px]">
         <h1 className="hero-title-depth relative z-10 text-[39px] font-black uppercase leading-[0.95] tracking-normal sm:text-7xl md:text-[82px] lg:text-[108px]">
@@ -251,11 +218,12 @@ export default function Home() {
               <DatePicker />
             </div>
           </div>
-          <button
+          <Link
             className={`${lime} mt-3 w-full rounded-full px-8 py-4 text-[10px] font-black uppercase transition hover:brightness-105 sm:mt-4 sm:px-12 sm:py-5 sm:text-[11px] md:ml-2 md:mt-0 md:w-auto md:px-6 md:py-3 md:text-[10px] lg:ml-4 lg:px-12 lg:py-5 lg:text-[11px]`}
+            href="/contact"
           >
             See Details
-          </button>
+          </Link>
         </div>
       </section>
 
@@ -435,11 +403,12 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              <button
+              <Link
                 className={`${lime} w-full rounded-full px-8 py-4 text-[10px] font-black uppercase transition hover:brightness-105 sm:px-12 sm:py-5 sm:text-[11px]`}
+                href="/contact"
               >
                 Choose Package
-              </button>
+              </Link>
             </article>
           ))}
         </div>
@@ -457,53 +426,7 @@ export default function Home() {
 
       <TestimonialsSection />
 
-      <footer id="contact" className="relative overflow-hidden bg-black pt-10 text-white sm:pt-14">
-        <div className="relative z-10 mx-auto max-w-[1140px] px-4 sm:px-6">
-          <div className="mb-10 flex items-center gap-4 sm:mb-14 sm:gap-6">
-            <div className="h-px flex-1 bg-white/20" />
-            <div className="flex gap-3">
-              {socialLinks.map((item) => (
-                <a
-                  aria-label={item.label}
-                  key={item.label}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/25 text-[9px] font-black uppercase text-[#d1e231] transition hover:border-[#d1e231] hover:bg-[#d1e231] hover:text-black sm:h-10 sm:w-10 sm:text-[10px]"
-                  href="#"
-                >
-                  {item.short}
-                </a>
-              ))}
-            </div>
-            <div className="h-px flex-1 bg-white/20" />
-          </div>
-          <div className="relative z-20 mb-8 grid items-center gap-8 md:grid-cols-[1fr_1.1fr_1fr]">
-            <h3 className="text-3xl font-black uppercase tracking-normal sm:text-5xl">
-              Prestige
-            </h3>
-            <p className="text-center text-[11px] font-medium uppercase text-gray-400">
-              <span>Cleaning. All rights reserved</span>
-            </p>
-            <p className="text-[11px] font-medium uppercase text-gray-400 md:text-right">
-              <span className="font-black text-[#d1e231]">
-                info@prestigecleaning.com
-              </span>
-            </p>
-          </div>
-          <div className="flex min-h-[210px] justify-center sm:min-h-[315px] md:min-h-[370px]">
-            <h2 className="pointer-events-none z-0 select-none text-center text-[14vw] font-semibold uppercase leading-none tracking-normal text-white">
-              Cleaning
-            </h2>
-            <div className="absolute bottom-[-2px] left-1/2 z-10 w-[58%] max-w-[430px] -translate-x-1/2 sm:max-w-[500px] md:bottom-[-40px] md:max-w-[560px]">
-              <Image
-                src="/footer.png"
-                alt="Cleaning supplies footer"
-                width={905}
-                height={805}
-                className="w-full object-contain drop-shadow-[0_22px_30px_rgba(0,0,0,0.45)]"
-              />
-            </div>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }
